@@ -1,0 +1,54 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Signup Form
+    link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet')
+    link(rel='stylesheet' href='/css/signup.css')
+  
+  body
+    .d-flex.align-items-center.justify-content-center.min-vh-100
+      .form-card.bg-white.p-5.shadow-sm
+        h2.text-center.mb-4.fw-normal.form-title Signup
+        
+        //- Displays ONLY the green banner on a successful account creation
+        if success
+          .custom-success-alert.d-flex.justify-content-between.align-items-center.mb-4(id="successAlert")
+            span
+              | Account created successfully! – 
+              a.alert-login-link(href='/login') Login
+            button.alert-close-btn(type="button" onclick="document.getElementById('successAlert').remove()") X
+
+        form.needs-validation(action='/signup' method='POST' novalidate='')
+          .mb-3
+            input.form-control.custom-teal-input(name='fullName' type='text' placeholder='Full Name' required='' value=(formData ? formData.fullName : ''))
+          .mb-3
+            input.form-control.custom-teal-input(name='email' type='email' placeholder='Email' required='' value=(formData ? formData.email : ''))
+          .mb-3
+            input.form-control.custom-teal-input(name='phoneNumber' type='tel' placeholder='Phone Number' required='' value=(formData ? formData.phoneNumber : ''))
+          .mb-3
+            input.form-control.custom-teal-input(name='password' type='password' placeholder='Password' required='')
+          .mb-4
+            input.form-control.custom-teal-input(name='confirmPassword' type='password' placeholder='Confirm Password' required='')
+          
+          button.btn.btn-custom-teal.w-100.mb-3(type='submit') Signup
+        
+        .text-center.text-muted.small
+          | Have an account? - 
+          a.text-decoration-none.login-link(href='/login') Login
+
+    script.
+      (() => {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(form => {
+          form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+      })()

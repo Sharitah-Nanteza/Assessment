@@ -1,0 +1,40 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Login Form
+    link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet')
+    link(rel='stylesheet' href='/css/signup.css')
+  
+  body
+    .d-flex.align-items-center.justify-content-center.min-vh-100
+      .form-card.bg-white.p-5.shadow-sm
+        h2.text-center.mb-4.fw-normal.form-title Login
+        
+        form.needs-validation(action="/login" method="POST" novalidate='')
+          .mb-3
+            input.form-control.custom-teal-input(name='email' type='email' placeholder='Email' required='' value=(email ? email : ''))
+          .mb-4
+            input.form-control.custom-teal-input(name='password' type='password' placeholder='Password' required='')
+          
+          button.btn.btn-custom-teal.w-100.mb-3(name='submit' type='submit') Login
+        
+        .text-center.text-muted.small
+          | Don’t have an account? - 
+          a.text-decoration-none.login-link(href='/signup') Signup
+
+    script.
+      (() => {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(form => {
+          form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+      })()

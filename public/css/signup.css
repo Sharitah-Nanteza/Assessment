@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Page Background & Reset
+   ========================================================================== */
+body {
+    background-color: #f1f3f5;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Card Sizing and Mobile Protection
+   ========================================================================== */
+.form-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px;
+}
+
+/* ==========================================================================
+   Title Styling
+   ========================================================================== */
+.form-title {
+    font-size: 32px;
+    color: #111111;
+}
+
+/* ==========================================================================
+   Custom Input Fields (Default State)
+   ========================================================================== */
+.custom-teal-input {
+    border: 1.5px solid #5bc0be !important;
+    border-radius: 0px !important; /* Forces sharp corners */
+    padding: 14px 20px;
+}
+
+/* Italic Placeholders */
+.custom-teal-input::placeholder {
+    color: #8c8c8c;
+    font-style: italic;
+}
+
+/* Bootstrap Focus Ring Override */
+.custom-teal-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(91, 192, 190, 0.25) !important;
+    border-color: #5bc0be !important;
+}
+
+/* ==========================================================================
+   Form Validation States (Triggers Red Borders on Empty Submit)
+   ========================================================================== */
+
+/* Red borders for invalid/empty fields when form submission fails */
+.was-validated .custom-teal-input:invalid {
+    border-color: #dc3545 !important; /* Bootstrap standard red */
+    background-image: none !important; /* Disables Bootstrap's built-in alert icon for a cleaner look */
+}
+
+/* Red focus ring when interacting with an invalid field */
+.was-validated .custom-teal-input:invalid:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+    border-color: #dc3545 !important;
+}
+
+/* Optional: Green borders for valid/correctly filled fields */
+.was-validated .custom-teal-input:valid {
+    border-color: #198754 !important; /* Bootstrap standard green */
+    background-image: none !important; 
+}
+
+/* Green focus ring when interacting with a valid field */
+.was-validated .custom-teal-input:valid:focus {
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25) !important;
+    border-color: #198754 !important;
+}
+
+/* ==========================================================================
+   Custom Success Banner Design
+   ========================================================================== */
+.custom-success-alert {
+    background-color: #00b050; /* Flat bright green matching your image */
+    color: #ffffff;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Inside Banner Login Link */
+.custom-success-alert .alert-login-link {
+    color: #ffffff !important;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Close Window Styling Component (The 'X') */
+.alert-close-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-family: sans-serif;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    line-height: 1;
+}
+
+.alert-close-btn:hover {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Custom Teal Button
+   ========================================================================== */
+.btn-custom-teal {
+    background-color: #5bc0be !important;
+    color: #ffffff !important;
+    border-radius: 0px !important; /* Forces sharp corners */
+    padding: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Button Hover State */
+.btn-custom-teal:hover {
+    background-color: #50034b !important; /* Changes the button to purple on hover */
+    border-color: #50034b !important;     /* Keeps the button border matching */
+}
+
+/* ==========================================================================
+   Login Redirect Link
+   ========================================================================== */
+.login-link {
+    color: #2979ff;
+}
