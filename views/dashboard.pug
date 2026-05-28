@@ -24,7 +24,7 @@ html(lang="en")
           .row.g-4
             .col-12.col-sm-6
               .metric-card.bg-white.p-4.text-center.d-flex.flex-column.justify-content-center
-                h3.text-success.fw-bold UGX 42,000,000
+                h3.text-success.fw-bold UGX #{Number(totalInStock || 0).toLocaleString()}
                 p.text-muted.mb-0 In stock
             .col-12.col-sm-6
               .metric-card.bg-white.p-4.text-center.d-flex.flex-column.justify-content-center
@@ -59,7 +59,6 @@ html(lang="en")
                   input.form-control.custom-input(name='color' type='text' placeholder='Color' required="" value=(formData ? formData.color : ''))
                   .invalid-feedback Invalid field
                 .col-6
-                  //- Removed required="" constraint here to allow submission without image
                   input#imageInput(name='productImage' type='file' style="display: none;" onchange="document.getElementById('uploadBtn').textContent = this.files[0] ? this.files[0].name : 'Upload Image'")
                   button#uploadBtn.btn.btn-upload.w-100(type='button' onclick="document.getElementById('imageInput').click()") Upload Image
               

@@ -57,10 +57,6 @@ app.use((req, res, next) => {
 });
 //5.Routes
 app.use("/", require("./routes/signRoutes"));
-// app.use("/", require("./routes/stockRoutes"));
-// app.use("/", require("./routes/salesRoutes"));
-// app.use("/", require("./routes/depositsRoutes"));
-// app.use("/", require("./routes/dashboardRoutes"));
 
 // This is the second last chunk of code
 // Handling non-existent route
